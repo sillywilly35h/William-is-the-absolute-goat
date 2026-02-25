@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>William the GOAT</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial Black', sans-serif;
+  background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Hologram Canvas */
+#holoCanvas {
+  display:block;
+  margin: 50px auto;
+  width: 90%;
+  max-width: 1200px;
+  height: 300px;
+}
+
+/* GOAT image */
+#goat {
+  display: block;
+  margin: 50px auto;
+  max-width: 300px;
+  width: 50%;
+  border-radius: 20px;
+  box-shadow: 0 0 40px #00ffcc, 0 0 80px #ff00ff;
+  transition: transform 0.5s;
+}
+#goat:hover { transform: scale(1.1) rotate(5deg); }
+
+/* Sections */
+section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+h2 {
+  font-size: 2.5vw;
+  margin-bottom: 20px;
+  color: #00ffcc;
+  text-shadow: 0 0 10px #ff00ff;
+}
+p {
+  font-size: 1.2vw;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  #holoCanvas { height: 200px; }
+  h2 { font-size: 6vw; }
+  p { font-size: 3.5vw; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="holoCanvas"></canvas>
+
+<!-- GOAT image -->
+<img id="goat" src="https://images.unsplash.com/photo-1592194996302-2920b04e1b16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTk1M3wwfDF8c2VhcmNofDF8fGdvb3R8ZW58MHx8fHwxNjg1MjQwOTc4&ixlib=rb-4.0.3&q=80&w=400" alt="GOAT">
+
+<section>
+<h2>About William</h2>
+<p>William is the GOAT — the Greatest of All Time.  
+He dominates every game, creates amazing content, and even his website is legendary.</p>
+</section>
+
+<section>
+<h2>Fun Facts</h2>
+<p>- William is epic at juggling 🤹‍♂️</p>
+<p>- William dominates Fortnite 🎮</p>
+<p>- William’s websites glow like holograms 🌟</p>
+</section>
+
+<footer>© 2026 William – The GOAT</footer>
+
+<script>
+// Hologram Letters Canvas
+const canvas = document.getElementById('holoCanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const letters = "WILLIAM".split("");
+let particles = [];
+for(let i=0;i<400;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vx: (Math.random()-0.5)*2,
+    vy: (Math.random()-0.5)*2,
+    size: Math.random()*3+1,
+    color:`hsl(${Math.random()*360},100%,50%)`
+  });
+}
+
+function draw(){
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Draw letters - dynamically calculate spacing so "WILLIAM" always fits
+  const spacing = canvas.width / (letters.length + 1);
+  letters.forEach((l,i)=>{
+    let x = spacing * (i+1);
+    let y = canvas.height/2 + Math.sin(Date.now()/500 + i)*30;
+    ctx.font = "100px Arial Black";
+    ctx.fillStyle = `hsl(${Date.now()/10 + i*50},100%,50%)`;
+    ctx.fillText(l,x,y);
+    ctx.strokeStyle = `hsl(${Date.now()/10 + i*50},100%,80%)`;
+    ctx.lineWidth = 4;
+    ctx.strokeText(l,x,y);
+  });
+
+  // Draw particles
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
